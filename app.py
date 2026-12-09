@@ -168,10 +168,9 @@ def exchange_rows(exchanges, pairs):
 @st.cache_data
 def compare_policies(donor_count, chain_limit):
     pairs, edges, donors = generate_pool()
-    donors = donors[:donor_count]
     sensitized = tuple(pair.highly_sensitized for pair in pairs)
-    baseline = optimize(edges, donors, BASELINE_CHAIN_LIMIT, sensitized)
-    proposed = optimize(edges, donors, chain_limit, sensitized)
+    baseline = optimize(edges, donors[:3], BASELINE_CHAIN_LIMIT, sensitized)
+    proposed = optimize(edges, donors[:donor_count], chain_limit, sensitized)
     return pairs, baseline, proposed
 
 

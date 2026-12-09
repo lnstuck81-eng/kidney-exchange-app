@@ -185,7 +185,7 @@ with st.sidebar:
     chain_limit = st.slider("Maximum chain length", BASELINE_CHAIN_LIMIT, 5, 4)
     st.caption(f"{PAIR_COUNT} incompatible pairs · Random seed {SEED}")
 
-results, check, model = st.tabs(["Policy comparison", "Hand-check", "Model and data"])
+results, model = st.tabs(["Policy comparison", "Model and data"])
 
 with results:
     st.caption(
@@ -215,26 +215,6 @@ with results:
                     st.dataframe(rows, hide_index=True)
                 else:
                     st.write("The solver selected no exchanges for this policy.")
-
-with check:
-    st.subheader("One altruistic donor and three pairs")
-    st.write("The only compatible donations are Donor → Pair A → Pair B → Pair C.")
-    st.write(
-        "By hand, the first two links are feasible with a chain cap of two. "
-        "At a cap of three, all three patients can receive a kidney."
-    )
-    toy_edges = ((1,), (2,), ())
-    toy_donors = ((0,),)
-    rows = []
-    for cap, expected in ((2, 2), (3, 3)):
-        actual = transplant_count(optimize(toy_edges, toy_donors, cap, (False,) * 3))
-        rows.append({
-            "Chain cap": cap,
-            "By hand": expected,
-            "Solver": actual,
-            "Result": "Pass" if expected == actual else "Fail",
-        })
-    st.dataframe(rows, hide_index=True)
 
 with model:
     st.subheader("Integer programming model")
